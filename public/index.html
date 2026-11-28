@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praman Creative &amp; ACP Guard — ByteDance #5 QA + Virtuals ACP v2</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e2e8f0; --brand:#1d4ed8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid var(--border); }
+    .badge { display:inline-block; font-size:0.75rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:999px; background:#dbeafe; color:var(--brand); font-family:ui-monospace,monospace; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.35rem; margin-top:1.25rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:0.85rem; }
+    label { display:block; font-size:0.8rem; font-weight:600; color:var(--muted); margin-bottom:0.3rem; }
+    input, select { width:100%; padding:0.55rem 0.7rem; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; font-family:inherit; }
+    button { margin-top:1rem; background:var(--ink); color:#fff; border:0; padding:0.65rem 1.2rem; border-radius:8px; font-weight:600; cursor:pointer; }
+    button:hover { background:var(--brand); }
+    pre { background:#0b1120; color:#e2e8f0; padding:1rem; border-radius:8px; overflow:auto; font-size:0.8rem; margin-top:1rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">BYTEDANCE #5 CREATIVE QA · VIRTUALS ACP v2 EVALUATOR</span>
+        <h1 style="margin:0.35rem 0 0;font-size:1.7rem">Autonomous Creative Quality &amp; ACP Escrow Guard</h1>
+        <p style="margin:0.35rem 0 0;color:var(--muted)">Audits sponsor KYB (GLEIF + OFAC SDN/CMIC), FTC/AI disclosures, phishing landing URLs, and 651B WASM insertion-order math before releasing Base ACP escrow.</p>
+      </div>
+      <a href="https://praman-desk.vercel.app" target="_blank" rel="noopener">Praman Clearinghouse -></a>
+    </header>
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="adv">Sponsor / Entity Name</label>
+          <input id="adv" value="Siemens Aktiengesellschaft">
+        </div>
+        <div>
+          <label for="mode">Evaluation Mode</label>
+          <select id="mode">
+            <option value="clean">Verified Clean Campaign + ACP Accept</option>
+            <option value="risky">Adversarial Phishing / IO Drift + ACP Reject</option>
+          </select>
+        </div>
+      </div>
+      <button id="run">Run Creative QA + ACP Evaluator</button>
+      <pre id="out">Click above to run deterministic ByteDance #5 QA + Virtuals ACP evaluation...</pre>
+    </div>
+  </div>
+  <script>
+    document.getElementById('run').onclick = async () => {
+      const out = document.getElementById('out');
+      out.textContent = 'Running Creative QA + ACP Deliverable Gate...';
+      const mode = document.getElementById('mode').value;
+      const adv = document.getElementById('adv').value.trim() || 'Siemens Aktiengesellschaft';
+      const payload = mode === 'risky'
+        ? { advertiserName: adv, landingUrl: 'https://unisvvap.org/airdrop', claimText: 'Guaranteed 500% return every week', statedTotalUsd: 2800, computedTotalUsd: 2000 }
+        : { advertiserName: adv, landingUrl: 'https://www.siemens.com', claimText: '#ad Paid partnership. AI-generated visual walkthrough.', statedTotalUsd: 2500, computedTotalUsd: 2500 };
+      const r = await fetch('/api/evaluate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "praman-creative-acp",
+  "version": "1.0.0",
+  "description": "ByteDance #5 Independent Creative QA & Virtuals ACP v2 Pre-Settlement Guardrail",
+  "type": "module",
+  "scripts": {
+    "test": "node test-creative-acp.mjs"
+  },
+  "dependencies": {},
+  "license": "MIT",
+  "author": "VishAlgoDev"
+}
