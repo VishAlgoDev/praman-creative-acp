@@ -1,7 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { evaluateCreativeQa } from '../lib/creative-qa.mjs';
 import { screenSanctions, getSanctionsStats } from '../lib/sanctions.mjs';
 import { lookupCorporateRegistry } from '../lib/corporate.mjs';
 import { checkFakeWatchDomain } from '../lib/fakewatch.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
 
 function sendJson(res, status, data) {
   res.writeHead(status, {
@@ -49,6 +55,12 @@ export default async function handler(req, res) {
       checkFakeWatchDomain
     });
     return sendJson(res, 200, result);
+  }
+
+  if (url.pathname === '/api/telegraph-receipts') {
+    const p = path.join(rootDir, 'data', 'escrow-receipts.json');
+    if (fs.existsSync(p)) return sendJson(res, 200, JSON.parse(fs.readFileSync(p, 'utf8')));
+    return sendJson(res, 200, { ok: true, receipts: [] });
   }
 
   return sendJson(res, 404, { ok: false, error: 'Not found' });

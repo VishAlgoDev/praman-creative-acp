@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "network": "telegraph-anjoman-escrow",
+  "receipts": [
+    {
+      "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+      "query": "Audit commercial deliverable agreement: agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow.",
+      "httpStatus": 200,
+      "ok": true,
+      "durationMs": 6351,
+      "recordedAt": "2026-12-03T13:08:00.239Z",
+      "receipt": {
+        "result": {
+          "miner_id": "6274",
+          "miner_name": "Telegraph general model",
+          "endpoint": "/chat",
+          "result": {
+            "verdict": null,
+            "obligations": null,
+            "clauses": null,
+            "summary": "The commercial deliverable agreement states that the agency must deliver the final campaign creative assets by October 1, 2026. This delivery is contingent upon an ACP escrow of $25,000."
+          },
+          "result_shape": "intent",
+          "format_version": 3,
+          "field_status": {
+            "verdict": "missing",
+            "obligations": "rejected",
+            "clauses": "rejected",
+            "summary": "ok"
+          },
+          "cost_usd": 0,
+          "duration_ms": 762,
+          "timestamp": "2026-12-03T13:07:58.260345524Z",
+          "reasoning": "last resort, no miner could answer: invalid_params: contract is required (string); unknown param \"query\"; this intent takes: contract",
+          "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+          "intent_version": 1,
+          "signal_hash": "0x0b78e8b01047c38f290be67f332407becd66d55d9da4619ccdbfb5ca2ff048f3",
+          "warnings": [
+            "no miner could answer this, so it was answered by a general model"
+          ],
+          "payments": [
+            {
+              "miner": "openai",
+              "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+              "amount_uusdc": 10000,
+              "receipt_hash": "0x777b07dae8c14f5ab4fe24a3944faae71369ccf7e24f5ca57745d550f198c46b"
+            }
+          ],
+          "delivery": "last_resort"
+        },
+        "receipt": {
+          "receipt_hash": "0x777b07dae8c14f5ab4fe24a3944faae71369ccf7e24f5ca57745d550f198c46b",
+          "rail": "escrow",
+          "payer": "0x0cb42903c5c1a095bf1303ca0185fdef36fad5ff",
+          "miner": "6274",
+          "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+          "amount_uusdc": "10000",
+          "epoch_id": 109,
+          "settlement": "epoch",
+          "chain": "telegraph",
+          "timestamp": 1796303280
+        }
+      }
+    }
+  ]
+}
