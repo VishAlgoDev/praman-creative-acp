@@ -4,61 +4,278 @@
   "receipts": [
     {
       "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
-      "query": "Audit commercial deliverable agreement: agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow.",
+      "query": "Audit commercial deliverable agreement under ACP escrow.",
+      "requestBody": null,
       "httpStatus": 200,
       "ok": true,
-      "durationMs": 6351,
-      "recordedAt": "2026-12-03T13:08:00.239Z",
+      "durationMs": 16252,
+      "recordedAt": "2026-12-03T15:15:06.129Z",
       "receipt": {
         "result": {
-          "miner_id": "6274",
-          "miner_name": "Telegraph general model",
-          "endpoint": "/chat",
+          "miner_id": "6314",
+          "miner_name": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "endpoint": "/api/miner/contract-obligation",
           "result": {
-            "verdict": null,
-            "obligations": null,
-            "clauses": null,
-            "summary": "The commercial deliverable agreement states that the agency must deliver the final campaign creative assets by October 1, 2026. This delivery is contingent upon an ACP escrow of $25,000."
+            "verdict": "Unclear",
+            "obligations": [
+              "MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow"
+            ],
+            "clauses": [
+              "MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow"
+            ],
+            "summary": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clauses without stating actual performance, delivery dates, payment timestamps, or incident metrics needed to determine compliance."
           },
           "result_shape": "intent",
           "format_version": 3,
           "field_status": {
-            "verdict": "missing",
-            "obligations": "rejected",
-            "clauses": "rejected",
+            "verdict": "ok",
+            "obligations": "ok",
+            "clauses": "ok",
             "summary": "ok"
           },
-          "cost_usd": 0,
-          "duration_ms": 762,
-          "timestamp": "2026-12-03T13:07:58.260345524Z",
-          "reasoning": "last resort, no miner could answer: invalid_params: contract is required (string); unknown param \"query\"; this intent takes: contract",
+          "input": {
+            "contract": "MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Delivered on 2026-10-05."
+          },
+          "input_schema_version": 3,
+          "cost_usd": 0.01,
+          "duration_ms": 551,
+          "timestamp": "2026-12-03T15:15:01.273559607Z",
+          "reasoning": "Intent: intent given by the caller\nMiner: input schema v3 mapped in code to GET /api/miner/contract-obligation",
           "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
           "intent_version": 1,
-          "signal_hash": "0x0b78e8b01047c38f290be67f332407becd66d55d9da4619ccdbfb5ca2ff048f3",
-          "warnings": [
-            "no miner could answer this, so it was answered by a general model"
-          ],
+          "signal_hash": "0xfdf3570f057173e65d1c6e48fa258fceefd5eeb2081553af7ae7e1c4b9b9555c",
           "payments": [
             {
-              "miner": "openai",
+              "miner": "praman-compliance-miner",
               "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
               "amount_uusdc": 10000,
-              "receipt_hash": "0x777b07dae8c14f5ab4fe24a3944faae71369ccf7e24f5ca57745d550f198c46b"
+              "receipt_hash": "0xac06705bc0704761d54ac87c55466b398c58946a301a258096ff1b633c383b5b"
             }
           ],
-          "delivery": "last_resort"
+          "cost_usd_total": 0.01,
+          "delivery": "specialist",
+          "served_rank": 1,
+          "sources": [
+            {
+              "miner": "praman-compliance-miner",
+              "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL"
+            }
+          ],
+          "findings": {
+            "items": [
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clause...",
+                "name": "answer",
+                "path": "$.answer",
+                "type": "string",
+                "value": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clauses without stating actual performance, delivery dates, payment timestamps, or incident metrics needed to determine compliance."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "2026-12-03T15:15:01.159Z",
+                "name": "as_of",
+                "path": "$.as_of",
+                "type": "date",
+                "value": "2026-12-03T15:15:01.159Z"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "AUDIT VERDICT: UNCLEAR COMPLIANCE (OBLIGATIONS EXTRACTED; PERFORMANCE RECORD MISSING).",
+                "name": "audit_verdict",
+                "path": "$.audit_verdict",
+                "type": "string",
+                "value": "AUDIT VERDICT: UNCLEAR COMPLIANCE (OBLIGATIONS EXTRACTED; PERFORMANCE RECORD MISSING)."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "[\"\\\"MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow\\\"\"]",
+                "name": "citations",
+                "path": "$.citations",
+                "type": "list",
+                "value": [
+                  "\"MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow\""
+                ]
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "[\"\\\"MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow\\\"\"]",
+                "name": "clauses",
+                "path": "$.clauses",
+                "type": "list",
+                "value": [
+                  "\"MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow\""
+                ]
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "false",
+                "name": "compliant",
+                "path": "$.compliant",
+                "type": "bool",
+                "value": false
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "0.96",
+                "name": "confidence",
+                "path": "$.confidence",
+                "type": "number",
+                "value": 0.96
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clause...",
+                "name": "explanation",
+                "path": "$.explanation",
+                "type": "string",
+                "value": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clauses without stating actual performance, delivery dates, payment timestamps, or incident metrics needed to determine compliance."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+                "name": "intent",
+                "path": "$.intent",
+                "type": "string",
+                "value": "CONTRACT_OBLIGATION_AUDIT_GENERAL"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "[\"MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow\"]",
+                "name": "obligations",
+                "path": "$.obligations",
+                "type": "list",
+                "value": [
+                  "MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow"
+                ]
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "false",
+                "name": "partially_compliant",
+                "path": "$.partially_compliant",
+                "type": "bool",
+                "value": false
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "0",
+                "name": "penalty_amount",
+                "path": "$.penalty_amount",
+                "type": "integer",
+                "value": 0
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clause...",
+                "name": "reason",
+                "path": "$.reason",
+                "type": "string",
+                "value": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clauses without stating actual performance, delivery dates, payment timestamps, or incident metrics needed to determine compliance."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "[\"Extracted obligations, prohibitions \\u0026 rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations...",
+                "name": "results",
+                "path": "$.results",
+                "type": "list",
+                "value": [
+                  "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clauses without stating actual performance, delivery dates, payment timestamps, or incident metrics needed to determine compliance."
+                ]
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "3",
+                "name": "schema_version",
+                "path": "$.schema_version",
+                "type": "integer",
+                "value": 3
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "obligations_extracted",
+                "name": "status",
+                "path": "$.status",
+                "type": "string",
+                "value": "obligations_extracted"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clause...",
+                "name": "summary",
+                "path": "$.summary",
+                "type": "string",
+                "value": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow. Verdict is Unclear because the supplied contract text defines obligations/clauses without stating actual performance, delivery dates, payment timestamps, or incident metrics needed to determine compliance."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "true",
+                "name": "unclear",
+                "path": "$.unclear",
+                "type": "bool",
+                "value": true
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "Unclear",
+                "name": "verdict",
+                "path": "$.verdict",
+                "type": "string",
+                "value": "Unclear"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "false",
+                "name": "verified",
+                "path": "$.verified",
+                "type": "bool",
+                "value": false
+              },
+              {
+                "basis": "provider_reported",
+                "currency": "USD",
+                "delivery": "specialist",
+                "evidence": "Extracted obligations, prohibitions & rights: MSA dated 2026-09-01: Agency shall deliver final campaign creative assets by 2026-10-01 under $25,000 ACP escrow.",
+                "name": "amount",
+                "path": "$.answer",
+                "type": "money",
+                "value": 25000
+              }
+            ],
+            "raw_sha256": "28e800cd44148cfe78294eb37b18a5aa801fa1ac3d0b57d4eaed9c14e1b9a20f"
+          }
         },
         "receipt": {
-          "receipt_hash": "0x777b07dae8c14f5ab4fe24a3944faae71369ccf7e24f5ca57745d550f198c46b",
+          "receipt_hash": "0xac06705bc0704761d54ac87c55466b398c58946a301a258096ff1b633c383b5b",
           "rail": "escrow",
           "payer": "0x0cb42903c5c1a095bf1303ca0185fdef36fad5ff",
-          "miner": "6274",
+          "miner": "6314",
           "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
           "amount_uusdc": "10000",
-          "epoch_id": 109,
+          "epoch_id": 110,
           "settlement": "epoch",
           "chain": "telegraph",
-          "timestamp": 1796303280
+          "timestamp": 1796310907
         }
       }
     }
